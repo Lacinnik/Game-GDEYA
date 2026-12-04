@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Стратегическая Т-игра «Империя Магов» с Александром Лацинником. 20 декабря 2026 года.">
+  <meta name="theme-color" content="#07111e">
+  <title>Империя Магов — 20 декабря 2026 | LACINNIK</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eef6ff;
+      --muted: #a8b8c8;
+      --deep: #050b13;
+      --night: #07111e;
+      --panel: rgba(12, 27, 44, .74);
+      --line: rgba(145, 204, 221, .16);
+      --cyan: #75d8dd;
+      --cyan-2: #b7fbf3;
+      --gold: #d8b870;
+      --gold-2: #f2d9a0;
+      --warning: #edc77b;
+      --radius: 1.5rem;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .34);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 76% 6%, rgba(68, 181, 189, .14), transparent 31rem),
+        radial-gradient(circle at 12% 36%, rgba(216, 184, 112, .08), transparent 27rem),
+        var(--deep);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.62;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(1160px, calc(100% - 2rem)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 .9rem;
+      color: var(--cyan-2);
+      font-size: .79rem;
+      font-weight: 750;
+      letter-spacing: .18em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(5, 11, 19, .78);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 4.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: .86rem;
+      font-weight: 820;
+      letter-spacing: .2em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .84rem;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      border: 1px solid rgba(117, 216, 221, .35);
+      border-radius: 999px;
+      padding: .58rem .9rem;
+      color: var(--cyan-2) !important;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 820px;
+      padding: 10rem 0 5rem;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 38rem;
+      aspect-ratio: 1;
+      right: max(-8rem, calc((100vw - 1160px) / 2 - 12rem));
+      top: 8rem;
+      border: 1px solid rgba(117,216,221,.17);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 4.5rem rgba(117,216,221,.018),
+        0 0 0 9rem rgba(216,184,112,.014);
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 5rem 5rem;
+      mask-image: linear-gradient(to bottom, #000 10%, transparent 85%);
+      z-index: -3;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 7rem);
+    }
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: 1.45rem;
+      border: 1px solid rgba(216,184,112,.32);
+      border-radius: 999px;
+      padding: .46rem .8rem;
+      color: var(--gold-2);
+      background: rgba(216,184,112,.07);
+      font-size: .84rem;
+      font-weight: 720;
+    }
+    .date-chip::before {
+      content: "";
+      width: .42rem;
+      height: .42rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 1rem rgba(216,184,112,.8);
+    }
+    h1 {
+      margin: 0;
+      max-width: 13ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(4rem, 9vw, 7.5rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .88;
+    }
+    h1 span { color: var(--cyan-2); }
+    .hero-lead {
+      max-width: 39rem;
+      margin: 2rem 0 0;
+      color: #c5d2df;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+    .button {
+      min-height: 3.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: .77rem 1.15rem;
+      cursor: pointer;
+      font-weight: 740;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--cyan-2); color: #061018; }
+    .button-secondary { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.035); color: var(--ink); }
+
+    .sigil {
+      position: relative;
+      width: min(100%, 28rem);
+      aspect-ratio: 1;
+      margin-inline: auto;
+      display: grid;
+      place-items: center;
+    }
+    .sigil-ring, .sigil-ring::before, .sigil-ring::after {
+      position: absolute;
+      inset: 10%;
+      border: 1px solid rgba(117,216,221,.28);
+      border-radius: 50%;
+      content: "";
+    }
+    .sigil-ring::before { inset: 13%; border-color: rgba(216,184,112,.27); }
+    .sigil-ring::after { inset: 27%; border-style: dashed; border-color: rgba(117,216,221,.28); }
+    .axis { position: absolute; width: 76%; height: 1px; background: linear-gradient(90deg, transparent, rgba(216,184,112,.45), transparent); }
+    .axis:nth-child(2) { transform: rotate(45deg); }
+    .axis:nth-child(3) { transform: rotate(90deg); }
+    .axis:nth-child(4) { transform: rotate(135deg); }
+    .core {
+      width: 7.4rem;
+      aspect-ratio: 1;
+      border: 1px solid rgba(183,251,243,.62);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(183,251,243,.28), rgba(117,216,221,.06) 45%, transparent 68%);
+      box-shadow: 0 0 5rem rgba(117,216,221,.32), inset 0 0 2rem rgba(117,216,221,.12);
+      color: var(--cyan-2);
+      font-family: Georgia, serif;
+      font-size: 2.4rem;
+      z-index: 2;
+    }
+    .node {
+      position: absolute;
+      width: .85rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 1.2rem rgba(216,184,112,.7);
+    }
+    .node.n1 { top: 9%; left: 48%; }
+    .node.n2 { top: 49%; right: 9%; }
+    .node.n3 { bottom: 9%; left: 48%; }
+    .node.n4 { top: 49%; left: 9%; }
+    .microcopy { margin-top: 1.25rem; color: #7f95a7; font-size: .82rem; text-align: center; }
+
+    section { padding: clamp(4.8rem, 9vw, 8rem) 0; }
+    .section-head { max-width: 47rem; margin-bottom: 2.8rem; }
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5.7vw, 4.5rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.02;
+    }
+    .section-intro { margin: 1.1rem 0 0; color: var(--muted); font-size: 1.08rem; }
+    .rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(117,216,221,.25), transparent); }
+
+    .promise-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.25rem; }
+    .statement {
+      min-height: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.6rem, 4vw, 3rem);
+      background: linear-gradient(145deg, rgba(117,216,221,.08), rgba(12,27,44,.42));
+      box-shadow: var(--shadow);
+    }
+    .statement blockquote {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.65rem);
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
+    .statement p { margin: 1.5rem 0 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      padding: 1.35rem;
+      background: rgba(12,27,44,.5);
+    }
+    .card strong { display: block; margin-bottom: .42rem; color: var(--cyan-2); font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+    .process { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; }
+    .step { position: relative; min-height: 15rem; border-top: 1px solid rgba(216,184,112,.38); padding: 1.25rem .35rem 0; }
+    .step::before {
+      content: "";
+      position: absolute;
+      top: -.34rem;
+      left: 0;
+      width: .62rem;
+      height: .62rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 1rem rgba(216,184,112,.7);
+    }
+    .step small { display: block; color: var(--gold-2); font-size: .73rem; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; }
+    .step h3 { margin: .7rem 0 .45rem; font-size: 1rem; line-height: 1.3; }
+    .step p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+
+    .request-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .request {
+      min-height: 12.6rem;
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      padding: 1.45rem;
+      background: linear-gradient(160deg, rgba(12,27,44,.78), rgba(7,17,30,.42));
+    }
+    .request span { color: var(--gold); font-family: Georgia, serif; font-size: 1.8rem; }
+    .request h3 { margin: .65rem 0 .45rem; font-size: 1.05rem; }
+    .request p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .two-circuits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+    .circuit { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.4rem); background: var(--panel); }
+    .circuit .tag { color: var(--gold-2); font-size: .77rem; font-weight: 760; letter-spacing: .13em; text-transform: uppercase; }
+    .circuit h3 { margin: .75rem 0 .8rem; font-family: Georgia, serif; font-size: 1.75rem; font-weight: 500; }
+    .circuit p { margin: 0; color: var(--muted); }
+    .clarifier {
+      margin-top: 1.1rem;
+      border-left: 2px solid var(--cyan);
+      padding: .85rem 1rem;
+      color: #c3d2de;
+      background: rgba(117,216,221,.055);
+      font-size: .94rem;
+    }
+
+    .host-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+    .host-mark {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(117,216,221,.22);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(117,216,221,.16), transparent 62%);
+      color: var(--cyan-2);
+      font-family: Georgia, serif;
+      font-size: clamp(4rem, 9vw, 7rem);
+      box-shadow: inset 0 0 5rem rgba(117,216,221,.08);
+    }
+    .host-copy p { color: var(--muted); }
+    .host-copy strong { color: var(--ink); }
+
+    .conditions {
+      border: 1px solid rgba(216,184,112,.28);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 5vw, 3rem);
+      background:
+        linear-gradient(145deg, rgba(216,184,112,.07), rgba(12,27,44,.72));
+      box-shadow: var(--shadow);
+    }
+    .conditions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 1.8rem; }
+    .condition { border-top: 1px solid rgba(216,184,112,.28); padding-top: 1rem; }
+    .condition span { display: block; color: var(--muted); font-size: .8rem; }
+    .condition strong { display: block; margin-top: .3rem; color: var(--gold-2); font-size: 1rem; }
+    .copy-state { min-height: 1.5rem; margin: .85rem 0 0; color: var(--cyan-2); font-size: .86rem; }
+
+    footer { padding: 2.4rem 0 3rem; border-top: 1px solid rgba(255,255,255,.07); color: #7e91a1; font-size: .83rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-brand { color: var(--ink); font-weight: 800; letter-spacing: .18em; }
+
+    @media (max-width: 950px) {
+      .hero { min-height: auto; }
+      .hero-grid, .promise-grid, .host-grid { grid-template-columns: 1fr; }
+      .sigil { width: min(74vw, 25rem); margin-top: 1rem; }
+      .process { grid-template-columns: repeat(3, 1fr); row-gap: 1.8rem; }
+      .request-grid { grid-template-columns: repeat(2, 1fr); }
+      .conditions-grid { grid-template-columns: repeat(2, 1fr); }
+      .host-mark { width: min(70vw, 19rem); }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .shell { width: min(100% - 1.25rem, 1160px); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding-top: 8.3rem; }
+      h1 { font-size: clamp(3.7rem, 20vw, 5.4rem); }
+      .cards, .request-grid, .two-circuits, .conditions-grid { grid-template-columns: 1fr; }
+      .process { grid-template-columns: 1fr; gap: 1rem; }
+      .step { min-height: auto; padding: 1.15rem 0 1.3rem; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+      .sigil { width: min(90vw, 22rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Основная навигация">
+      <a class="brand" href="#top">LACINNIK</a>
+      <div class="nav-links">
+        <a href="#value">Ценность</a>
+        <a href="#process">Процесс</a>
+        <a href="#requests">Запросы</a>
+        <a class="nav-cta" href="#conditions">Узнать условия</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid shell">
+        <div>
+          <div class="date-chip">20 декабря 2026 · 13:00–19:00</div>
+          <p class="eyebrow">Стратегическая Т-игра</p>
+          <h1>Империя <span>Магов</span></h1>
+          <p class="hero-lead">Игровое пространство, в котором привычные способы добиваться своего становятся видимыми: как вы принимаете решения, распоряжаетесь ресурсами, входите в сотрудничество и действуете в неопределённости.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#conditions">Условия участия</a>
+            <a class="button button-secondary" href="#process">Как проходит игра</a>
+          </div>
+        </div>
+        <div aria-hidden="true">
+          <div class="sigil">
+            <div class="sigil-ring"></div>
+            <div class="axis"></div><div class="axis"></div><div class="axis"></div><div class="axis"></div>
+            <div class="node n1"></div><div class="node n2"></div><div class="node n3"></div><div class="node n4"></div>
+            <div class="core">М</div>
+          </div>
+          <p class="microcopy">Ресурс · выбор · стратегия · взаимодействие</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section id="value">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Практическая ценность</p>
+          <h2>Не обсуждать стратегию. Увидеть её в действии.</h2>
+          <p class="section-intro">Игра создаёт модель реального выбора: ресурсов ограничено, полная картина неизвестна, рядом другие участники со своими решениями. В этих условиях естественно проявляются привычные способы действовать.</p>
+        </div>
+        <div class="promise-grid">
+          <div class="statement">
+            <blockquote>«Империя Магов» помогает заметить не только то, чего вы хотите, но и то, <em>как именно</em> вы к этому идёте.</blockquote>
+            <p>После игровых ходов ведущий возвращает внимание к решениям, деталям и последствиям. Так опыт превращается в материал для осознанного анализа, а не остаётся просто впечатлением.</p>
+          </div>
+          <div class="cards">
+            <article class="card"><strong>Решения</strong><p>Что вы делаете, когда данных недостаточно и гарантий нет.</p></article>
+            <article class="card"><strong>Ресурсы</strong><p>На что опираетесь, чем рискуете и что сохраняете.</p></article>
+            <article class="card"><strong>Взаимодействие</strong><p>Когда сотрудничаете, соперничаете, помогаете или отказываетесь.</p></article>
+            <article class="card"><strong>Позиция</strong><p>Как заявляете о себе, принимаете ответственность и делегируете.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Игровой процесс</p>
+          <h2>Путь от запроса к наблюдаемой стратегии</h2>
+          <p class="section-intro">В игре есть интеллектуальная задача — Тайное Правило. По мере движения появляются подсказки, но решение рисковать, доверять себе, объединяться или действовать самостоятельно остаётся за участником.</p>
+        </div>
+        <div class="process">
+          <article class="step"><small>Вход</small><h3>Определить запрос</h3><p>Вы выбираете жизненную, профессиональную или бизнес-тему для исследования.</p></article>
+          <article class="step"><small>Поле</small><h3>Войти в игру</h3><p>Цель может оставаться неозвученной, что поддерживает личные границы и интерес.</p></article>
+          <article class="step"><small>Задача</small><h3>Собирать ресурсы</h3><p>Каждый ход требует расставлять приоритеты и учитывать действия других.</p></article>
+          <article class="step"><small>Неизвестность</small><h3>Искать правило</h3><p>Подсказки есть, но полной карты нет. Проявляется способ действовать без гарантий.</p></article>
+          <article class="step"><small>Выбор</small><h3>Менять стратегию</h3><p>Можно продолжить привычный ход или попробовать новый способ прямо за игровым столом.</p></article>
+          <article class="step"><small>Интеграция</small><h3>Разобрать опыт</h3><p>Ведущий помогает увидеть повторяющиеся решения, их пользу, цену и возможные альтернативы.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requests">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">С чем можно прийти</p>
+          <h2>Запрос, в котором важен способ движения</h2>
+          <p class="section-intro">Подойдёт тема, где вы уже что-то делаете или собираетесь действовать, но хотите яснее увидеть собственную логику выбора и взаимодействия.</p>
+        </div>
+        <div class="request-grid">
+          <article class="request"><span>01</span><h3>Жизненная цель</h3><p>Понять, что поддерживает движение, а где вы сами создаёте остановку или лишний риск.</p></article>
+          <article class="request"><span>02</span><h3>Профессиональное развитие</h3><p>Исследовать готовность заявлять о себе, выбирать направление и принимать ответственность.</p></article>
+          <article class="request"><span>03</span><h3>Бизнес-идея</h3><p>Посмотреть на реализацию идеи, использование ресурсов и взаимодействие с партнёрами.</p></article>
+          <article class="request"><span>04</span><h3>Решение в неопределённости</h3><p>Увидеть, как вы обращаетесь с риском, неполной информацией и собственным доверием.</p></article>
+          <article class="request"><span>05</span><h3>Сотрудничество и конкуренция</h3><p>Понять, когда вы объединяетесь, когда соперничаете и как выбираете союзников.</p></article>
+          <article class="request"><span>06</span><h3>Ресурсы и полномочия</h3><p>Проверить, как вы распределяете ресурсы, помогаете другим, делегируете и удерживаете контроль.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Смысловые контуры</p>
+          <h2>Личная стратегия и бизнес-реализация</h2>
+        </div>
+        <div class="two-circuits">
+          <article class="circuit">
+            <div class="tag">Контур I</div>
+            <h3>Достижение жизненных целей</h3>
+            <p>Участник исследует собственный способ движения к цели: процесс или результат, сотрудничество или соперничество, осторожность или риск, самостоятельность или опора на других.</p>
+          </article>
+          <article class="circuit">
+            <div class="tag">Контур II</div>
+            <h3>Реализация бизнес-запроса</h3>
+            <p>Игровой опыт переносится на бизнес-идею или процесс. Можно увидеть эффективность используемых стратегий, качество взаимодействия и конкретные зоны роста.</p>
+          </article>
+        </div>
+        <div class="clarifier">Это два направления оригинальной программы. Фактический состав декабрьской встречи ведущий уточнит при записи.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="host-grid shell">
+        <div class="host-mark" aria-hidden="true">L</div>
+        <div class="host-copy">
+          <p class="eyebrow">Ведущий</p>
+          <h2>Александр Лацинник</h2>
+          <p><strong>Психолог, игропрактик, ведущий «Империи Магов».</strong></p>
+          <p>Роль ведущего — не давать готовые ответы, а удерживать игровое пространство, замечать значимые детали и возвращать участнику вопросы, через которые его стратегия становится различимой и доступной для изменения.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="conditions">
+      <div class="shell">
+        <div class="conditions">
+          <p class="eyebrow">20 декабря 2026</p>
+          <h2>Условия участия</h2>
+          <p class="section-intro">Чтобы узнать о наличии мест и записаться, напишите Александру в Instagram Direct.</p>
+          <div class="conditions-grid">
+            <div class="condition"><span>Время (местное)</span><strong>13:00–19:00</strong></div>
+            <div class="condition"><span>Стоимость</span><strong>3 000 ₽</strong></div>
+            <div class="condition"><span>Город</span><strong>Ростов-на-Дону</strong></div>
+            <div class="condition"><span>Адрес</span><strong>ул. Варфоломеева, 259</strong></div>
+          </div>
+          <div class="actions">
+            <button class="button button-primary" id="copyInquiry" type="button">Скопировать фразу для Direct</button>
+          </div>
+          <p class="copy-state" id="copyState" role="status" aria-live="polite"></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row shell">
+      <span class="footer-brand">LACINNIK</span>
+      <span>Стратегическая Т-игра «Империя Магов» · 20.12.2026</span>
+    </div>
+  </footer>
+
+  <script>
+    const copyButton = document.getElementById('copyInquiry');
+    const copyState = document.getElementById('copyState');
+    const inquiry = 'Здравствуйте! Хочу записаться на Т-игру «Империя Магов» 20 декабря. Подскажите, пожалуйста, есть ли свободные места?';
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(inquiry);
+        copyState.textContent = 'Готово: сообщение скопировано.';
+      } catch (error) {
+        copyState.textContent = inquiry;
+      }
+    });
+  </script>
+</body>
+</html>
