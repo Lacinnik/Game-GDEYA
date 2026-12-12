@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LACINNIK//Imperia Magov//RU
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:imperia-magov-20261220@lacinnik.github.io
+DTSTAMP:20261212T090000Z
+DTSTART:20261220T100000Z
+DTEND:20261220T160000Z
+SUMMARY:Т-игра «Империя Магов»
+LOCATION:Ростов-на-Дону\, ул. Варфоломеева\, 259
+DESCRIPTION:Ведущий — Александр Лацинник.\n
+ Участие — 3 000 ₽.\nЗапись в Direct @lacinnik.therapy.
+URL:https://lacinnik.github.io/Game-GDEYA/imperia-magov/
+END:VEVENT
+END:VCALENDAR
